@@ -92,7 +92,7 @@ terms: yes
 size: l
 ```
 
-Filling in a form changes the form section and nothing else. The body, the style and the assets stay the same bytes, so the pages do not move, and a program reads the answers without looking for them in the text.
+Filling in a form changes the form section and nothing else. The body, the style and the assets stay the same bytes, so the pages do not move, and a program reads the answers without looking for them in the text. A file with a layout section is the exception: the section repeats the answers as the pages show them, so it is recorded again or taken out (section 10.3 of `LAYOUT.md`).
 
 ### 2.4 Comments
 
@@ -130,7 +130,7 @@ A `quote` needs a block that is a paragraph, a heading or a table. In a table, t
 
 A quote holds neither of those two characters, so a passage never runs across a hard break, an image, a field or a page reference.
 
-Comments are a layer over the document. Adding, changing or removing one changes the comments section and nothing else, and no comment moves a line or a page. A comment cannot hold a form field or a page reference.
+Comments are a layer over the document. Adding, changing or removing one changes the comments section and nothing else, and no comment moves a line or a page. A file with a layout section is the exception, as it is for a form: the section holds the places of the comments (section 10.3 of `LAYOUT.md`). A comment cannot hold a form field or a page reference.
 
 ## 3. Body
 
