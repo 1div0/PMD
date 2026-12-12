@@ -294,18 +294,18 @@ A formula says how a number follows from other numbers of its table. The number 
 |:--|--:|--:|--:|
 | Paper, A4 | 12 | 4.50 | 54.00 |
 | Toner | 20 | 61.90 | 1238.00 |
-| Subtotal | | | 1292.00 | {name=subtotal is="sum(above)"}
-| VAT 22% | | | 284.24 | {name=vat is="round(subtotal * 0.22, 2)"}
-| Total | | | 1576.24 | {is="subtotal + vat"}
+| Subtotal | | | 1292.00 | {name=subtotal for=net is="sum(above)"}
+| VAT 22% | | | 284.24 | {name=vat for=net is="round(subtotal * 0.22, 2)"}
+| Total | | | 1576.24 | {for=net is="subtotal + vat"}
 :::
 ```
 
 A formula is the value of an `is` attribute, in one of two places:
 
 - **On a `column` line:** the formula of a number column. It is about the column's cell in every row below the delimiter row that has no formula of its own.
-- **In the attribute block that ends a row:** the formula of a row below the delimiter row. It is about every cell of the row that is in a number column and is not empty. Such a row may also have a `name`, which matches `[a-z][a-z0-9_]*`. No two rows of a table have the same name, and no row has the name of a column (`bad-table`).
+- **In the attribute block that ends a row:** the formula of a row below the delimiter row. The row's `for` attribute names the columns the formula is about: the names of one or more number columns, with one space between two, as in `for=net` or `for="net gross"`. The formula is about the row's cell in each of them, whether the cell holds a number or nothing. Such a row may also have a `name`, which matches `[a-z][a-z0-9_]*`. No two rows of a table have the same name, and no row has the name of a column (`bad-table`).
 
-A header row has no `name` and no `is` (`bad-table`). A row has a formula only in a `table` directive with `column` lines (`bad-formula`).
+A header row has no `name`, no `is` and no `for` (`bad-table`). A row has a formula only in a `table` directive with `column` lines, and it has `is` and `for` together. A `for` names each column once, and the row has a cell of its own in each: not one that is joined to another (`bad-formula`).
 
 A formula is written by this grammar. Spaces may stand between its parts, but not inside a number or a name.
 

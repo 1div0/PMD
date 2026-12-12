@@ -9,6 +9,6 @@ title: Invalid sample
 |--|--|
 | Paper | 54.00 |
 | Toner | 1238.00 |
-| Total | 1300.00 | {is="sum(above)"}
+| Total | 1300.00 | {for=net is="sum(above)"}
 :::
 %PMD:end
