@@ -157,7 +157,8 @@ Rules that differ from CommonMark:
 
 - **List items:** the content of an item starts where its text starts on the line of the marker, one to four spaces after it, and the lines after the first are indented as far as that: by two spaces under `- a`, by three under `1. a`, by four under `-   a`, and by as many more as there are before the marker. If nothing follows the marker on its line, the content starts one space after it, on the next line: an item starts with one blank line at most, and a second ends it with nothing in it. A line that is indented less than the content is not in the item, unless it goes on with a paragraph. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
 - **Code blocks:** the text of a code block is its lines as they are written, with one exception, so that a code block can show a section marker: a line that begins with one or more backslashes and then `%PMD:` holds one backslash fewer. `\%PMD:end` is the line `%PMD:end`, and `\\%PMD:end` is the line `\%PMD:end`.
-- **Indentation:** one to three spaces before a block say nothing, as in CommonMark: `  # A` is a heading. So it is before the `>` of a quote, the marker of a list item, a row of a table, the line under a heading, and the lines that open and close a directive or a code block. A code block whose first line is indented holds its lines without that many spaces, or without those that a line has if it has fewer. A line of a paragraph after the first may be indented by any number of spaces, which are not of its text. A line indented by four spaces or more that goes on with no paragraph is an error (`bad-indent`): there are no indented code blocks. A tab that indents a line is an error too (`bad-indent`).
+- **Indentation:** one to three spaces before a block say nothing, as in CommonMark: `  # A` is a heading. So it is before the `>` of a quote, the marker of a list item, a row of a table, the line under a heading, and the lines that open and close a directive or a code block. A code block whose first line is indented holds its lines without that many spaces, or without those that a line has if it has fewer. A line of a paragraph after the first may be indented by any number of spaces, which are not of its text. A line indented by four spaces or more that goes on with no paragraph is an error (`bad-indent`): there are no indented code blocks.
+- **Tabs:** where spaces indent a line, or follow the `>` of a quote or the marker of a list item, a tab stands for the spaces that reach the next column that is a multiple of four, as in CommonMark. A line that starts with a tab is indented by four spaces, and `-`, a tab and `a` is a list item whose content starts in the fifth column. A tab is not replaced: in a code block it stays a tab, but for one of which a part is the indentation that the block or its list item takes away, and what is left of that one is spaces.
 - **Rules:** a line that can be a rule is one, and no list item: `- - -` and `* * *` are rules. Straight under a line of a paragraph, a line of hyphens makes a heading of the paragraph instead.
 - **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1, and a list item with nothing after its marker does not interrupt one.
 - **Lines that go on:** a line of a paragraph need not repeat the `>` of the quote or the indentation of the list item that holds the paragraph, as in CommonMark. If the line starts no other block, the paragraph goes on with it: after `> a`, the line `b` is in the quote. A line under such a paragraph makes no heading of it, and a row of a table is not written so.
@@ -353,7 +354,6 @@ What CommonMark reads and PMD 0.1 refuses:
 | Written | CommonMark | PMD 0.1 |
 |:--|:--|:--|
 | A line indented by four spaces or more that goes on with no paragraph, and text five spaces or more after the marker of a list item | A code block | `bad-indent` |
-| A tab that indents a line | As many spaces as reach the next column that is a multiple of four | `bad-indent` |
 | A code block with no closing line | A code block, which ends where its container ends | `unclosed-fence` |
 
 What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
@@ -363,7 +363,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | HTML, a comment included | HTML |
 | A link or an image with a title, `[text](target "title")` | A link or an image |
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
-| A tab after the mark of a list item | A list item |
 
 Footnotes, strikethrough, task lists and math are not in CommonMark and not in 0.1. Text that uses their syntax is read as plain text.
 
