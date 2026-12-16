@@ -144,7 +144,7 @@ A block starts at the first column of its container. Blank lines separate blocks
 |:--|:--|
 | Heading | `#` to `######`, then a space or a tab and text, or nothing. A run of `#` at the end of the line, after a space or a tab, closes the heading and is no part of its text. An attribute block may end the line, after such a run if there is one. Or the lines of a paragraph over a line of `=`, for level 1, or of `-`, for level 2: the line is of any length, and an attribute block may end the last line of the text. |
 | Paragraph | Consecutive lines of text. |
-| Code block | Three or more backticks or tildes and an optional info string, closed by a line of at least as many of the same character. After backticks the info string holds no backtick. |
+| Code block | Three or more backticks or tildes and an optional info string, closed by a line of at least as many of the same character. After backticks the info string holds no backtick. In the info string, escapes and characters by name or by number are read as in text. |
 | Quote | Lines beginning with `>`. The content is blocks. |
 | Bulleted list | Items beginning with `- `, `* ` or `+ `. An item that begins with another of the three starts another list. |
 | Ordered list | Items beginning with one to nine digits and `. ` or `) `. The first number is the list's start. An item with the other of the two marks starts another list. |
@@ -190,9 +190,11 @@ The motto is :span[liberté, égalité, fraternité]{lang=fr}.
 | Inline directive | `:name[content]{attributes}`. Either part may be left out, but not both. |
 | Hard break | A backslash, or two or more spaces, at the end of a line that is not the last of its block. |
 | Escape | A backslash before any ASCII punctuation character. |
+| Character by name or by number | `&copy;`, `&#169;` or `&#xA9;`, which are all ©. |
 
 - **Emphasis:** a run of asterisks or of underscores opens and closes emphasis as CommonMark says. A run can open if the character after it is not whitespace, and if that character is punctuation, only when the character before the run is whitespace or punctuation. It can close by the same rule with the two sides exchanged, so `a*"b"*` holds no emphasis. A run of underscores that could do both opens only after punctuation and closes only before it, so the underscores of `snake_case_name` are text. A run pairs with a run of its own character, by CommonMark's delimiter algorithm, including its rule of three. Unpaired asterisks and underscores are text.
 - **Whitespace and punctuation:** for emphasis, whitespace is a tab, a line end, a form feed or a character of the Unicode general category Zs, and the start and the end of the text count as whitespace. Punctuation is a character of the general categories P and S. The categories are those of Unicode 16.0.0.
+- **Characters by name and by number:** `&name;` is the character, or the two, that the HTML Standard gives that name. The names are its 2,125 that end with a semicolon, and the case of their letters counts. `&#` with one to seven digits and a semicolon, and `&#x` with one to six hexadecimal digits and a semicolon, are the character of that number, and U+FFFD where the number is zero or is no character. What they give is text: it opens and closes nothing, and a space written so stays at the end of a line. They are read in text, in targets and in the info string of a code block, and not in code. Any other ampersand is text.
 - **Links:** a link holds no link. Of two that are written one in the other, the inner one is the link, and the brackets of the outer one are text. An image holds a link, and a link holds an image.
 - **Targets:** a target contains no whitespace and has no title. Parentheses in it are balanced, nested at most eight deep, or escaped.
 - **Inline directives:** the name follows the colon directly, and the bracket or the attribute block follows the name directly. After `[content]`, an attribute block may follow the closing bracket directly. The content is inlines, and the brackets pair as a link's do. A colon that comes straight after a letter, a digit or another colon starts no directive, so `10:30[a]` and `a::b[c]` are text. So is a colon whose name has neither part after it, as in `:name`. An attribute block that is not valid attribute syntax is text.
@@ -362,7 +364,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | A link or an image with a title, `[text](target "title")` | A link or an image |
 | A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
-| A named or numbered character, `&copy;` or `&#169;` | The character |
 | A tab after the mark of a list item | A list item |
 
 What both read, each in its own way:
@@ -371,7 +372,6 @@ What both read, each in its own way:
 |:--|:--|:--|
 | In a quote, a line of a paragraph without its `>` | The paragraph goes on | The quote ends, and the line starts a paragraph |
 | In a list item, a line of a paragraph with no indentation | The paragraph goes on | The list ends, and the line starts a paragraph |
-| A backslash escape or a named character in the info string of a code block | Replaced | As written |
 | A list item with an empty first line, then a blank line, then indented content | An empty item, and the content is outside the list | The content is in the item |
 
 Footnotes, strikethrough, task lists and math are not in CommonMark and not in 0.1. Text that uses their syntax is read as plain text.
