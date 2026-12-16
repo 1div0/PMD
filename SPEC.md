@@ -182,8 +182,8 @@ The motto is :span[liberté, égalité, fraternité]{lang=fr}.
 
 | Inline | Syntax |
 |:--|:--|
-| Emphasis | `*text*` |
-| Strong | `**text**` |
+| Emphasis | `*text*` or `_text_` |
+| Strong | `**text**` or `__text__` |
 | Code | Text between runs of the same number of backticks. |
 | Link | `[text](target)`, or an address between `<` and `>`, which is both the text and the target: `<https://example.org/>`. Before an e-mail address, as in `<name@example.org>`, the target has `mailto:`. What an address is, is as CommonMark says for its autolinks. |
 | Image | `![alternative text](asset:id)` |
@@ -191,7 +191,8 @@ The motto is :span[liberté, égalité, fraternité]{lang=fr}.
 | Hard break | A backslash, or two or more spaces, at the end of a line that is not the last of its block. |
 | Escape | A backslash before any ASCII punctuation character. |
 
-- **Emphasis:** a run of asterisks can open if the next character is not whitespace, and can close if the previous one is not. Runs pair by CommonMark's delimiter algorithm, including its rule of three. Unpaired asterisks are text.
+- **Emphasis:** a run of asterisks or of underscores opens and closes emphasis as CommonMark says. A run can open if the character after it is not whitespace, and if that character is punctuation, only when the character before the run is whitespace or punctuation. It can close by the same rule with the two sides exchanged, so `a*"b"*` holds no emphasis. A run of underscores that could do both opens only after punctuation and closes only before it, so the underscores of `snake_case_name` are text. A run pairs with a run of its own character, by CommonMark's delimiter algorithm, including its rule of three. Unpaired asterisks and underscores are text.
+- **Whitespace and punctuation:** for emphasis, whitespace is a tab, a line end, a form feed or a character of the Unicode general category Zs, and the start and the end of the text count as whitespace. Punctuation is a character of the general categories P and S. The categories are those of Unicode 16.0.0.
 - **Links:** a link holds no link. Of two that are written one in the other, the inner one is the link, and the brackets of the outer one are text. An image holds a link, and a link holds an image.
 - **Targets:** a target contains no whitespace and has no title. Parentheses in it are balanced, nested at most eight deep, or escaped.
 - **Inline directives:** the name follows the colon directly, and the bracket or the attribute block follows the name directly. After `[content]`, an attribute block may follow the closing bracket directly. The content is inlines, and the brackets pair as a link's do. A colon that comes straight after a letter, a digit or another colon starts no directive, so `10:30[a]` and `a::b[c]` are text. So is a colon whose name has neither part after it, as in `:name`. An attribute block that is not valid attribute syntax is text.
@@ -358,7 +359,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | Written | CommonMark |
 |:--|:--|
 | HTML, a comment included | HTML |
-| `_text_` and `__text__` | Emphasis and strong |
 | A link or an image with a title, `[text](target "title")` | A link or an image |
 | A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
@@ -371,7 +371,6 @@ What both read, each in its own way:
 |:--|:--|:--|
 | In a quote, a line of a paragraph without its `>` | The paragraph goes on | The quote ends, and the line starts a paragraph |
 | In a list item, a line of a paragraph with no indentation | The paragraph goes on | The list ends, and the line starts a paragraph |
-| A run of asterisks beside punctuation, as in `a*"b"*` | It opens or closes by what is on both of its sides: text here | It opens or closes by whitespace alone: emphasis here |
 | A backslash escape or a named character in the info string of a code block | Replaced | As written |
 | A list item with an empty first line, then a blank line, then indented content | An empty item, and the content is outside the list | The content is in the item |
 
