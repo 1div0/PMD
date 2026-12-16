@@ -142,7 +142,7 @@ A block starts at the first column of its container. Blank lines separate blocks
 
 | Block | Syntax |
 |:--|:--|
-| Heading | `#` to `######`, a space, then text. An attribute block may end the line. |
+| Heading | `#` to `######`, then a space or a tab and text, or nothing. A run of `#` at the end of the line, after a space or a tab, closes the heading and is no part of its text. An attribute block may end the line, after such a run if there is one. |
 | Paragraph | Consecutive lines of text. |
 | Code block | Three or more backticks and an optional info string, closed by a line of the same number of backticks. |
 | Quote | Lines beginning with `>`. The content is blocks. |
@@ -366,14 +366,12 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | An address in angle brackets, `<https://example.org/>` | A link |
 | A named or numbered character, `&copy;` or `&#169;` | The character |
 | An ordered list item with a parenthesis, `1) item` | A list item |
-| A tab after the mark of a heading or of a list item | A heading or a list item |
-| A heading mark alone on a line, `#` | An empty heading |
+| A tab after the mark of a list item | A list item |
 
 What both read, each in its own way:
 
 | Written | CommonMark | PMD 0.1 |
 |:--|:--|:--|
-| Hashes at the end of a heading, `# Title #` | Left out | Part of the heading's text |
 | In a quote, a line of a paragraph without its `>` | The paragraph goes on | The quote ends, and the line starts a paragraph |
 | In a list item, a line of a paragraph with no indentation | The paragraph goes on | The list ends, and the line starts a paragraph |
 | Two or more spaces at the end of a line | A hard break | A soft break |
