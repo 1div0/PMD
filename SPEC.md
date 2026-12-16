@@ -144,7 +144,7 @@ A block starts at the first column of its container. Blank lines separate blocks
 |:--|:--|
 | Heading | `#` to `######`, then a space or a tab and text, or nothing. A run of `#` at the end of the line, after a space or a tab, closes the heading and is no part of its text. An attribute block may end the line, after such a run if there is one. |
 | Paragraph | Consecutive lines of text. |
-| Code block | Three or more backticks and an optional info string, closed by a line of the same number of backticks. |
+| Code block | Three or more backticks or tildes and an optional info string, closed by a line of at least as many of the same character. After backticks the info string holds no backtick. |
 | Quote | Lines beginning with `>`. The content is blocks. |
 | Bulleted list | Items beginning with `- `, `* ` or `+ `. An item that begins with another of the three starts another list. |
 | Ordered list | Items beginning with one to nine digits and `. ` or `) `. The first number is the list's start. An item with the other of the two marks starts another list. |
@@ -350,7 +350,7 @@ What CommonMark reads and PMD 0.1 refuses:
 | A line indented by four spaces or by a tab, outside a list item | A code block | `bad-indent` |
 | A block indented by one to three spaces, or a line of a paragraph that starts with spaces | The same as with no indentation | `bad-indent` |
 | In a list item, content indented by more or by less than the width of the marker, and more than one space after a marker | Content of the item, from the column where its text starts | `bad-indent` |
-| A code block with no closing line, or closed by more backticks than opened it | A code block, which ends there or where its container ends | `unclosed-fence` |
+| A code block with no closing line | A code block, which ends where its container ends | `unclosed-fence` |
 
 What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 
@@ -358,7 +358,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 |:--|:--|
 | HTML, a comment included | HTML |
 | A line of text over a line of `=` or of `-` | A heading. In PMD, a line of three or more hyphens is a rule, and the text over it a paragraph. |
-| A code block between lines of `~~~` | A code block |
 | `_text_` and `__text__` | Emphasis and strong |
 | A link or an image with a title, `[text](target "title")` | A link or an image |
 | A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
