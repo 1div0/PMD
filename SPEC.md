@@ -155,9 +155,9 @@ A block starts at the first column of its container. Blank lines separate blocks
 
 Rules that differ from CommonMark:
 
-- **List items:** content after the first line is indented by exactly the width of the item's marker: two spaces under a bullet, three under `1. `. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
+- **List items:** the content of an item starts one space after its marker, and the lines after the first are indented as far as that: by two spaces under a bullet, by three under `1. `, and by as many more as there are before the marker. A line that is indented less is not in the item, unless it goes on with a paragraph. More than one space after a marker is an error (`bad-indent`). A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
 - **Code blocks:** the text of a code block is its lines as they are written, with one exception, so that a code block can show a section marker: a line that begins with one or more backslashes and then `%PMD:` holds one backslash fewer. `\%PMD:end` is the line `%PMD:end`, and `\\%PMD:end` is the line `\%PMD:end`.
-- **Indentation:** any other indented line is an error (`bad-indent`). There are no indented code blocks.
+- **Indentation:** one to three spaces before a block say nothing, as in CommonMark: `  # A` is a heading. So it is before the `>` of a quote, the marker of a list item, a row of a table, the line under a heading, and the lines that open and close a directive or a code block. A code block whose first line is indented holds its lines without that many spaces, or without those that a line has if it has fewer. A line of a paragraph after the first may be indented by any number of spaces, which are not of its text. A line indented by four spaces or more that goes on with no paragraph is an error (`bad-indent`): there are no indented code blocks. A tab that indents a line is an error too (`bad-indent`).
 - **Rules:** a line that can be a rule is one, and no list item: `- - -` and `* * *` are rules. Straight under a line of a paragraph, a line of hyphens makes a heading of the paragraph instead.
 - **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1, and a list item with nothing after its marker does not interrupt one.
 - **Lines that go on:** a line of a paragraph need not repeat the `>` of the quote or the indentation of the list item that holds the paragraph, as in CommonMark. If the line starts no other block, the paragraph goes on with it: after `> a`, the line `b` is in the quote. A line under such a paragraph makes no heading of it, and a row of a table is not written so.
@@ -352,9 +352,9 @@ What CommonMark reads and PMD 0.1 refuses:
 
 | Written | CommonMark | PMD 0.1 |
 |:--|:--|:--|
-| A line indented by four spaces or by a tab, outside a list item | A code block | `bad-indent` |
-| A block indented by one to three spaces, or a line of a paragraph that starts with spaces | The same as with no indentation | `bad-indent` |
-| In a list item, content indented by more or by less than the width of the marker, and more than one space after a marker | Content of the item, from the column where its text starts | `bad-indent` |
+| A line indented by four spaces or more that goes on with no paragraph | A code block | `bad-indent` |
+| A tab that indents a line | As many spaces as reach the next column that is a multiple of four | `bad-indent` |
+| More than one space after the marker of a list item | Content of the item, from the column where its text starts | `bad-indent` |
 | A code block with no closing line | A code block, which ends where its container ends | `unclosed-fence` |
 
 What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
