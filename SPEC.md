@@ -188,14 +188,14 @@ The motto is :span[liberté, égalité, fraternité]{lang=fr}.
 | Link | `[text](target)` |
 | Image | `![alternative text](asset:id)` |
 | Inline directive | `:name[content]{attributes}`. Either part may be left out, but not both. |
-| Hard break | A backslash at the end of a line. |
+| Hard break | A backslash, or two or more spaces, at the end of a line that is not the last of its block. |
 | Escape | A backslash before any ASCII punctuation character. |
 
 - **Emphasis:** a run of asterisks can open if the next character is not whitespace, and can close if the previous one is not. Runs pair by CommonMark's delimiter algorithm, including its rule of three. Unpaired asterisks are text.
 - **Targets:** a target contains no whitespace and has no title. Parentheses in it are balanced, nested at most eight deep, or escaped.
 - **Inline directives:** the name follows the colon directly, and the bracket or the attribute block follows the name directly. After `[content]`, an attribute block may follow the closing bracket directly. The content is inlines, and the brackets pair as a link's do. A colon that comes straight after a letter, a digit or another colon starts no directive, so `10:30[a]` and `a::b[c]` are text. So is a colon whose name has neither part after it, as in `:name`. An attribute block that is not valid attribute syntax is text.
 - **Precedence:** code spans bind tightest, then links, images and inline directives, then emphasis.
-- **Line ends:** a line end inside a paragraph is a soft break. Spaces around it are dropped.
+- **Line ends:** a line end inside a paragraph is a soft break. Spaces around it are dropped. In a code span a line end is a space, and the spaces before it stay.
 
 ### 3.4 Directives with a meaning
 
@@ -372,9 +372,7 @@ What both read, each in its own way:
 |:--|:--|:--|
 | In a quote, a line of a paragraph without its `>` | The paragraph goes on | The quote ends, and the line starts a paragraph |
 | In a list item, a line of a paragraph with no indentation | The paragraph goes on | The list ends, and the line starts a paragraph |
-| Two or more spaces at the end of a line | A hard break | A soft break |
 | A run of asterisks beside punctuation, as in `a*"b"*` | It opens or closes by what is on both of its sides: text here | It opens or closes by whitespace alone: emphasis here |
-| A line end in a code span | A space, and the spaces beside it stay | A space, and the spaces beside it are dropped |
 | A backslash escape or a named character in the info string of a code block | Replaced | As written |
 | A list item with an empty first line, then a blank line, then indented content | An empty item, and the content is outside the list | The content is in the item |
 
