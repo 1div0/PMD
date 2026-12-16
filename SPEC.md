@@ -185,7 +185,7 @@ The motto is :span[liberté, égalité, fraternité]{lang=fr}.
 | Emphasis | `*text*` |
 | Strong | `**text**` |
 | Code | Text between runs of the same number of backticks. |
-| Link | `[text](target)` |
+| Link | `[text](target)`, or an address between `<` and `>`, which is both the text and the target: `<https://example.org/>`. Before an e-mail address, as in `<name@example.org>`, the target has `mailto:`. What an address is, is as CommonMark says for its autolinks. |
 | Image | `![alternative text](asset:id)` |
 | Inline directive | `:name[content]{attributes}`. Either part may be left out, but not both. |
 | Hard break | A backslash, or two or more spaces, at the end of a line that is not the last of its block. |
@@ -195,7 +195,7 @@ The motto is :span[liberté, égalité, fraternité]{lang=fr}.
 - **Links:** a link holds no link. Of two that are written one in the other, the inner one is the link, and the brackets of the outer one are text. An image holds a link, and a link holds an image.
 - **Targets:** a target contains no whitespace and has no title. Parentheses in it are balanced, nested at most eight deep, or escaped.
 - **Inline directives:** the name follows the colon directly, and the bracket or the attribute block follows the name directly. After `[content]`, an attribute block may follow the closing bracket directly. The content is inlines, and the brackets pair as a link's do. A colon that comes straight after a letter, a digit or another colon starts no directive, so `10:30[a]` and `a::b[c]` are text. So is a colon whose name has neither part after it, as in `:name`. An attribute block that is not valid attribute syntax is text.
-- **Precedence:** code spans bind tightest, then links, images and inline directives, then emphasis.
+- **Precedence:** code spans and addresses between `<` and `>` bind tightest, then links, images and inline directives, then emphasis.
 - **Line ends:** a line end inside a paragraph is a soft break. Spaces around it are dropped. In a code span a line end is a space, and the spaces before it stay.
 
 ### 3.4 Directives with a meaning
@@ -362,7 +362,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | A link or an image with a title, `[text](target "title")` | A link or an image |
 | A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
-| An address in angle brackets, `<https://example.org/>` | A link |
 | A named or numbered character, `&copy;` or `&#169;` | The character |
 | A tab after the mark of a list item | A list item |
 
