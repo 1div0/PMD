@@ -142,7 +142,7 @@ A block starts at the first column of its container. Blank lines separate blocks
 
 | Block | Syntax |
 |:--|:--|
-| Heading | `#` to `######`, then a space or a tab and text, or nothing. A run of `#` at the end of the line, after a space or a tab, closes the heading and is no part of its text. An attribute block may end the line, after such a run if there is one. |
+| Heading | `#` to `######`, then a space or a tab and text, or nothing. A run of `#` at the end of the line, after a space or a tab, closes the heading and is no part of its text. An attribute block may end the line, after such a run if there is one. Or the lines of a paragraph over a line of `=`, for level 1, or of `-`, for level 2: the line is of any length, and an attribute block may end the last line of the text. |
 | Paragraph | Consecutive lines of text. |
 | Code block | Three or more backticks or tildes and an optional info string, closed by a line of at least as many of the same character. After backticks the info string holds no backtick. |
 | Quote | Lines beginning with `>`. The content is blocks. |
@@ -158,7 +158,7 @@ Rules that differ from CommonMark:
 - **List items:** content after the first line is indented by exactly the width of the item's marker: two spaces under a bullet, three under `1. `. There is no lazy continuation. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
 - **Code blocks:** the text of a code block is its lines as they are written, with one exception, so that a code block can show a section marker: a line that begins with one or more backslashes and then `%PMD:` holds one backslash fewer. `\%PMD:end` is the line `%PMD:end`, and `\\%PMD:end` is the line `\%PMD:end`.
 - **Indentation:** any other indented line is an error (`bad-indent`). There are no indented code blocks.
-- **Rules:** a line that can be a rule is one, and no list item: `- - -` and `* * *` are rules.
+- **Rules:** a line that can be a rule is one, and no list item: `- - -` and `* * *` are rules. Straight under a line of a paragraph, a line of hyphens makes a heading of the paragraph instead.
 - **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1, and a list item with nothing after its marker does not interrupt one.
 - **Tables:** a table starts at a line that begins with a pipe, if every line after it begins with one down to a delimiter row. The first such row is the delimiter row, and a later row of dashes is a row like any other. Every row has the same number of cells as the delimiter row. Write a literal pipe in a cell as `\|`. In a code span of a cell too, `\|` is a pipe, though a backslash is an ordinary character anywhere else in a code span.
 
@@ -357,7 +357,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | Written | CommonMark |
 |:--|:--|
 | HTML, a comment included | HTML |
-| A line of text over a line of `=` or of `-` | A heading. In PMD, a line of three or more hyphens is a rule, and the text over it a paragraph. |
 | `_text_` and `__text__` | Emphasis and strong |
 | A link or an image with a title, `[text](target "title")` | A link or an image |
 | A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
