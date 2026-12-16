@@ -146,7 +146,7 @@ A block starts at the first column of its container. Blank lines separate blocks
 | Paragraph | Consecutive lines of text. |
 | Code block | Three or more backticks and an optional info string, closed by a line of the same number of backticks. |
 | Quote | Lines beginning with `>`. The content is blocks. |
-| Bulleted list | Items beginning with `- `. |
+| Bulleted list | Items beginning with `- `, `* ` or `+ `. An item that begins with another of the three starts another list. |
 | Ordered list | Items beginning with one to nine digits and `. `. The first number is the list's start. |
 | Table | Rows that start and end with a pipe. One row is a delimiter row such as `\|:--\|--:\|`, which sets the column count and alignment. The rows above it are header rows, and there is at least one. An attribute block may follow the last pipe of any other row. |
 | Rule | A line that is exactly `---`. |
@@ -155,10 +155,9 @@ A block starts at the first column of its container. Blank lines separate blocks
 
 Rules that differ from CommonMark:
 
-- **List items:** content after the first line is indented by exactly the width of the item's marker: two spaces under `- `, three under `1. `. There is no lazy continuation. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
+- **List items:** content after the first line is indented by exactly the width of the item's marker: two spaces under a bullet, three under `1. `. There is no lazy continuation. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
 - **Code blocks:** the text of a code block is its lines as they are written, with one exception, so that a code block can show a section marker: a line that begins with one or more backslashes and then `%PMD:` holds one backslash fewer. `\%PMD:end` is the line `%PMD:end`, and `\\%PMD:end` is the line `\%PMD:end`.
 - **Indentation:** any other indented line is an error (`bad-indent`). There are no indented code blocks.
-- **List markers:** a line beginning with `* ` or `+ ` is an error (`bad-list-marker`).
 - **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1, and a list item with nothing after its marker does not interrupt one.
 - **Tables:** a table starts at a line that begins with a pipe, if every line after it begins with one down to a delimiter row. The first such row is the delimiter row, and a later row of dashes is a row like any other. Every row has the same number of cells as the delimiter row. Write a literal pipe in a cell as `\|`. In a code span of a cell too, `\|` is a pipe, though a backslash is an ordinary character anywhere else in a code span.
 
@@ -350,7 +349,6 @@ What CommonMark reads and PMD 0.1 refuses:
 | A line indented by four spaces or by a tab, outside a list item | A code block | `bad-indent` |
 | A block indented by one to three spaces, or a line of a paragraph that starts with spaces | The same as with no indentation | `bad-indent` |
 | In a list item, content indented by more or by less than the width of the marker, and more than one space after a marker | Content of the item, from the column where its text starts | `bad-indent` |
-| A line beginning with `* ` or `+ ` | An item of a bulleted list | `bad-list-marker` |
 | A code block with no closing line, or closed by more backticks than opened it | A code block, which ends there or where its container ends | `unclosed-fence` |
 
 What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
@@ -365,12 +363,11 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
 | An address in angle brackets, `<https://example.org/>` | A link |
-| A rule written otherwise than `---`: with asterisks or underscores, with more than three characters, or with spaces between them | A rule. In PMD, `- - -` is lists inside one another, each with one empty item. |
+| A rule written otherwise than `---`: with asterisks or underscores, with more than three characters, or with spaces between them | A rule. In PMD, `- - -` and `* * *` are lists inside one another, each with one empty item. |
 | A named or numbered character, `&copy;` or `&#169;` | The character |
 | An ordered list item with a parenthesis, `1) item` | A list item |
 | A tab after the mark of a heading or of a list item | A heading or a list item |
 | A heading mark alone on a line, `#` | An empty heading |
-| `*` or `+` alone on a line | An empty list item |
 
 What both read, each in its own way:
 
