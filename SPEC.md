@@ -134,7 +134,7 @@ Comments are a layer over the document. Adding, changing or removing one changes
 
 ## 3. Body
 
-The body is a strict subset of CommonMark, plus tables, attributes and directives. Every body has exactly one reading. Where Markdown habits commonly produce something other than what the author meant, PMD reports an error instead of guessing.
+The body is Markdown, with tables, attributes and directives added. Its Markdown is that of [CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/): what CommonMark gives a reading, the body is meant to read the same way. Version 0.1 does not do so everywhere. Sections 3.1 to 3.3 say what it reads, and section 3.6 lists where that differs from CommonMark. Every body has exactly one reading. Where Markdown habits commonly produce something other than what the author meant, PMD reports an error instead of guessing.
 
 ### 3.1 Blocks
 
@@ -339,9 +339,54 @@ The cell must then hold exactly the rounded value, written as this section write
 
 A formula reads the numbers as the cells hold them, not as other formulas would give them. In the example, the VAT is checked against the subtotal that the file states, and the subtotal against the two lines above it. Each cell is therefore checked by itself: no formula has to be worked out before another, and a document is valid exactly when every stated number agrees with its formula. Because every cell holds a number that is already rounded, a sum of cells never differs from its total by a rounding error.
 
-### 3.6 Not in 0.1
+### 3.6 Differences from CommonMark
 
-Raw HTML, setext headings, `~~~` fences, `_` emphasis, link titles, reference links, autolinks, footnotes, strikethrough, task lists and math. Text that uses their syntax is read as plain text.
+PMD 0.1 reads the following otherwise than CommonMark 0.31.2 does. They are differences of this version, for a later one to close or to keep as stated exceptions. The list was made by reading the examples of the CommonMark specification, and it may not be complete.
+
+What CommonMark reads and PMD 0.1 refuses:
+
+| Written | CommonMark | PMD 0.1 |
+|:--|:--|:--|
+| A line indented by four spaces or by a tab, outside a list item | A code block | `bad-indent` |
+| A block indented by one to three spaces, or a line of a paragraph that starts with spaces | The same as with no indentation | `bad-indent` |
+| In a list item, content indented by more or by less than the width of the marker, and more than one space after a marker | Content of the item, from the column where its text starts | `bad-indent` |
+| A line beginning with `* ` or `+ ` | An item of a bulleted list | `bad-list-marker` |
+| A code block with no closing line, or closed by more backticks than opened it | A code block, which ends there or where its container ends | `unclosed-fence` |
+
+What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
+
+| Written | CommonMark |
+|:--|:--|
+| HTML, a comment included | HTML |
+| A line of text over a line of `=` or of `-` | A heading. In PMD, under a line that is exactly `---`, a paragraph and a rule. |
+| A code block between lines of `~~~` | A code block |
+| `_text_` and `__text__` | Emphasis and strong |
+| A link or an image with a title, `[text](target "title")` | A link or an image |
+| A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
+| A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
+| An address in angle brackets, `<https://example.org/>` | A link |
+| A rule written otherwise than `---`: with asterisks or underscores, with more than three characters, or with spaces between them | A rule. In PMD, `- - -` is lists inside one another, each with one empty item. |
+| A named or numbered character, `&copy;` or `&#169;` | The character |
+| An ordered list item with a parenthesis, `1) item` | A list item |
+| A tab after the mark of a heading or of a list item | A heading or a list item |
+| A heading mark alone on a line, `#` | An empty heading |
+| `*` or `+` alone on a line | An empty list item |
+
+What both read, each in its own way:
+
+| Written | CommonMark | PMD 0.1 |
+|:--|:--|:--|
+| Hashes at the end of a heading, `# Title #` | Left out | Part of the heading's text |
+| In a quote, a line of a paragraph without its `>` | The paragraph goes on | The quote ends, and the line starts a paragraph |
+| In a list item, a line of a paragraph with no indentation | The paragraph goes on | The list ends, and the line starts a paragraph |
+| Two or more spaces at the end of a line | A hard break | A soft break |
+| A run of asterisks beside punctuation, as in `a*"b"*` | It opens or closes by what is on both of its sides: text here | It opens or closes by whitespace alone: emphasis here |
+| A line end in a code span | A space, and the spaces beside it stay | A space, and the spaces beside it are dropped |
+| A backslash escape or a named character in the info string of a code block | Replaced | As written |
+| A list item with an empty first line, then a blank line, then indented content | An empty item, and the content is outside the list | The content is in the item |
+| An ordered list item with no content, `1.`, straight under a paragraph | A line of the paragraph | The start of a list |
+
+Footnotes, strikethrough, task lists and math are not in CommonMark and not in 0.1. Text that uses their syntax is read as plain text.
 
 ## 4. Validity
 
