@@ -159,7 +159,7 @@ Rules that differ from CommonMark:
 - **Code blocks:** the text of a code block is its lines as they are written, with one exception, so that a code block can show a section marker: a line that begins with one or more backslashes and then `%PMD:` holds one backslash fewer. `\%PMD:end` is the line `%PMD:end`, and `\\%PMD:end` is the line `\%PMD:end`.
 - **Indentation:** any other indented line is an error (`bad-indent`). There are no indented code blocks.
 - **List markers:** a line beginning with `* ` or `+ ` is an error (`bad-list-marker`).
-- **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1.
+- **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1, and a list item with nothing after its marker does not interrupt one.
 - **Tables:** a table starts at a line that begins with a pipe, if every line after it begins with one down to a delimiter row. The first such row is the delimiter row, and a later row of dashes is a row like any other. Every row has the same number of cells as the delimiter row. Write a literal pipe in a cell as `\|`. In a code span of a cell too, `\|` is a pipe, though a backslash is an ordinary character anywhere else in a code span.
 
 Directive names match `[a-z][a-z0-9-]*`, for inline directives too (section 3.3). The set is open. Sections 3.4 and 3.5 give a meaning to a few names, and any other name has none. The samples use `figure`, `note` and `page-break`.
@@ -384,7 +384,6 @@ What both read, each in its own way:
 | A line end in a code span | A space, and the spaces beside it stay | A space, and the spaces beside it are dropped |
 | A backslash escape or a named character in the info string of a code block | Replaced | As written |
 | A list item with an empty first line, then a blank line, then indented content | An empty item, and the content is outside the list | The content is in the item |
-| An ordered list item with no content, `1.`, straight under a paragraph | A line of the paragraph | The start of a list |
 
 Footnotes, strikethrough, task lists and math are not in CommonMark and not in 0.1. Text that uses their syntax is read as plain text.
 
