@@ -92,7 +92,7 @@ terms: yes
 size: l
 ```
 
-Filling in a form changes the form section and nothing else. The body, the style and the assets stay the same bytes, so the pages do not move, and a program reads the answers without looking for them in the text.
+Filling in a form changes the form section and nothing else. The body, the style and the assets stay the same bytes, so the pages do not move, and a program reads the answers without looking for them in the text. A file with a layout section is the exception: the section repeats the answers as the pages show them, so it is recorded again or taken out (section 10.3 of `LAYOUT.md`).
 
 ### 2.4 Comments
 
@@ -130,11 +130,11 @@ A `quote` needs a block that is a paragraph, a heading or a table. In a table, t
 
 A quote holds neither of those two characters, so a passage never runs across a hard break, an image, a field or a page reference.
 
-Comments are a layer over the document. Adding, changing or removing one changes the comments section and nothing else, and no comment moves a line or a page. A comment cannot hold a form field or a page reference.
+Comments are a layer over the document. Adding, changing or removing one changes the comments section and nothing else, and no comment moves a line or a page. A file with a layout section is the exception, as it is for a form: the section holds the places of the comments (section 10.3 of `LAYOUT.md`). A comment cannot hold a form field or a page reference.
 
 ## 3. Body
 
-The body is a strict subset of CommonMark, plus tables, attributes and directives. Every body has exactly one reading. Where Markdown habits commonly produce something other than what the author meant, PMD reports an error instead of guessing.
+The body is Markdown, with tables, attributes and directives added. Its Markdown is that of [CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/): what CommonMark gives a reading, the body is meant to read the same way. Version 0.1 does not do so everywhere. Sections 3.1 to 3.3 say what it reads, and section 3.6 lists where that differs from CommonMark. Every body has exactly one reading. Where Markdown habits commonly produce something other than what the author meant, PMD reports an error instead of guessing.
 
 ### 3.1 Blocks
 
@@ -142,24 +142,26 @@ A block starts at the first column of its container. Blank lines separate blocks
 
 | Block | Syntax |
 |:--|:--|
-| Heading | `#` to `######`, a space, then text. An attribute block may end the line. |
+| Heading | `#` to `######`, then a space or a tab and text, or nothing. A run of `#` at the end of the line, after a space or a tab, closes the heading and is no part of its text. An attribute block may end the line, after such a run if there is one. Or the lines of a paragraph over a line of `=`, for level 1, or of `-`, for level 2: the line is of any length, and an attribute block may end the last line of the text. |
 | Paragraph | Consecutive lines of text. |
-| Code block | Three or more backticks and an optional info string, closed by a line of the same number of backticks. |
+| Code block | Three or more backticks or tildes and an optional info string, closed by a line of at least as many of the same character. After backticks the info string holds no backtick. In the info string, escapes and characters by name or by number are read as in text. |
 | Quote | Lines beginning with `>`. The content is blocks. |
-| Bulleted list | Items beginning with `- `. |
-| Ordered list | Items beginning with one to nine digits and `. `. The first number is the list's start. |
+| Bulleted list | Items beginning with `- `, `* ` or `+ `. An item that begins with another of the three starts another list. |
+| Ordered list | Items beginning with one to nine digits and `. ` or `) `. The first number is the list's start. An item with the other of the two marks starts another list. |
 | Table | Rows that start and end with a pipe. One row is a delimiter row such as `\|:--\|--:\|`, which sets the column count and alignment. The rows above it are header rows, and there is at least one. An attribute block may follow the last pipe of any other row. |
-| Rule | A line that is exactly `---`. |
+| Rule | Three or more hyphens, asterisks or underscores, all the same, and nothing else on the line but spaces or tabs between them or after them: `---`, `***`, `_ _ _`. |
 | Directive | `::: name {attributes}`, closed by a line of three or more colons. The content is blocks. Directives nest. |
 | Leaf directive | `:: name {attributes}` on one line, with no content. |
 
 Rules that differ from CommonMark:
 
-- **List items:** content after the first line is indented by exactly the width of the item's marker: two spaces under `- `, three under `1. `. There is no lazy continuation. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
+- **List items:** the content of an item starts where its text starts on the line of the marker, one to four spaces after it, and the lines after the first are indented as far as that: by two spaces under `- a`, by three under `1. a`, by four under `-   a`, and by as many more as there are before the marker. If nothing follows the marker on its line, the content starts one space after it, on the next line: an item starts with one blank line at most, and a second ends it with nothing in it. A line that is indented less than the content is not in the item, unless it goes on with a paragraph. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
 - **Code blocks:** the text of a code block is its lines as they are written, with one exception, so that a code block can show a section marker: a line that begins with one or more backslashes and then `%PMD:` holds one backslash fewer. `\%PMD:end` is the line `%PMD:end`, and `\\%PMD:end` is the line `\%PMD:end`.
-- **Indentation:** any other indented line is an error (`bad-indent`). There are no indented code blocks.
-- **List markers:** a line beginning with `* ` or `+ ` is an error (`bad-list-marker`).
-- **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1.
+- **Indentation:** one to three spaces before a block say nothing, as in CommonMark: `  # A` is a heading. So it is before the `>` of a quote, the marker of a list item, a row of a table, the line under a heading, and the lines that open and close a directive or a code block. A code block whose first line is indented holds its lines without that many spaces, or without those that a line has if it has fewer. A line of a paragraph after the first may be indented by any number of spaces, which are not of its text. A line indented by four spaces or more that goes on with no paragraph is an error (`bad-indent`): there are no indented code blocks.
+- **Tabs:** where spaces indent a line, or follow the `>` of a quote or the marker of a list item, a tab stands for the spaces that reach the next column that is a multiple of four, as in CommonMark. A line that starts with a tab is indented by four spaces, and `-`, a tab and `a` is a list item whose content starts in the fifth column. A tab is not replaced: in a code block it stays a tab, but for one of which a part is the indentation that the block or its list item takes away, and what is left of that one is spaces.
+- **Rules:** a line that can be a rule is one, and no list item: `- - -` and `* * *` are rules. Straight under a line of a paragraph, a line of hyphens makes a heading of the paragraph instead.
+- **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1, and a list item with nothing after its marker does not interrupt one.
+- **Lines that go on:** a line of a paragraph need not repeat the `>` of the quote or the indentation of the list item that holds the paragraph, as in CommonMark. If the line starts no other block, the paragraph goes on with it: after `> a`, the line `b` is in the quote. A line under such a paragraph makes no heading of it, and a row of a table is not written so.
 - **Tables:** a table starts at a line that begins with a pipe, if every line after it begins with one down to a delimiter row. The first such row is the delimiter row, and a later row of dashes is a row like any other. Every row has the same number of cells as the delimiter row. Write a literal pipe in a cell as `\|`. In a code span of a cell too, `\|` is a pipe, though a backslash is an ordinary character anywhere else in a code span.
 
 Directive names match `[a-z][a-z0-9-]*`, for inline directives too (section 3.3). The set is open. Sections 3.4 and 3.5 give a meaning to a few names, and any other name has none. The samples use `figure`, `note` and `page-break`.
@@ -182,20 +184,25 @@ The motto is :span[liberté, égalité, fraternité]{lang=fr}.
 
 | Inline | Syntax |
 |:--|:--|
-| Emphasis | `*text*` |
-| Strong | `**text**` |
+| Emphasis | `*text*` or `_text_` |
+| Strong | `**text**` or `__text__` |
 | Code | Text between runs of the same number of backticks. |
-| Link | `[text](target)` |
+| Link | `[text](target)`, or an address between `<` and `>`, which is both the text and the target: `<https://example.org/>`. Before an e-mail address, as in `<name@example.org>`, the target has `mailto:`. What an address is, is as CommonMark says for its autolinks. |
 | Image | `![alternative text](asset:id)` |
 | Inline directive | `:name[content]{attributes}`. Either part may be left out, but not both. |
-| Hard break | A backslash at the end of a line. |
+| Hard break | A backslash, or two or more spaces, at the end of a line that is not the last of its block. |
 | Escape | A backslash before any ASCII punctuation character. |
+| Character by name or by number | `&copy;`, `&#169;` or `&#xA9;`, which are all ©. |
 
-- **Emphasis:** a run of asterisks can open if the next character is not whitespace, and can close if the previous one is not. Runs pair by CommonMark's delimiter algorithm, including its rule of three. Unpaired asterisks are text.
-- **Targets:** a target contains no whitespace and has no title. Parentheses in it are balanced, nested at most eight deep, or escaped.
+- **Emphasis:** a run of asterisks or of underscores opens and closes emphasis as CommonMark says. A run can open if the character after it is not whitespace, and if that character is punctuation, only when the character before the run is whitespace or punctuation. It can close by the same rule with the two sides exchanged, so `a*"b"*` holds no emphasis. A run of underscores that could do both opens only after punctuation and closes only before it, so the underscores of `snake_case_name` are text. A run pairs with a run of its own character, by CommonMark's delimiter algorithm, including its rule of three. Unpaired asterisks and underscores are text.
+- **Whitespace and punctuation:** for emphasis, whitespace is a tab, a line end, a form feed or a character of the Unicode general category Zs, and the start and the end of the text count as whitespace. Punctuation is a character of the general categories P and S. The categories are those of Unicode 16.0.0.
+- **Characters by name and by number:** `&name;` is the character, or the two, that the HTML Standard gives that name. The names are its 2,125 that end with a semicolon, and the case of their letters counts. `&#` with one to seven digits and a semicolon, and `&#x` with one to six hexadecimal digits and a semicolon, are the character of that number, and U+FFFD where the number is zero or is no character. What they give is text: it opens and closes nothing, and a space written so stays at the end of a line. They are read in text, in targets and in the info string of a code block, and not in code. Any other ampersand is text.
+- **Links:** a link holds no link. Of two that are written one in the other, the inner one is the link, and the brackets of the outer one are text. An image holds a link, and a link holds an image.
+- **Targets:** a target is written as it is, or between `<` and `>`. Written as it is, it holds no space and no control character, and the parentheses in it are balanced, nested at most eight deep, or escaped. Between `<` and `>` it holds spaces too, and no line end, and a `<` or a `>` in it is escaped: `[text](<a file.pdf>)`. A target can be empty, as in `[text]()`. Spaces, tabs and one line end may stand before the target and after it.
+- **Titles:** a link or an image may have a title, which comes after the target and after one space or more: `[text](target "title")`. It is written between double quotes, between single quotes or between parentheses. The mark that closes it is in the title only after a backslash, and so is either parenthesis in a title between parentheses. A title may go over several lines, and a backslash and a character by name or by number are read in it as in text. The title is kept with the link or the image, and it is not shown on the page.
 - **Inline directives:** the name follows the colon directly, and the bracket or the attribute block follows the name directly. After `[content]`, an attribute block may follow the closing bracket directly. The content is inlines, and the brackets pair as a link's do. A colon that comes straight after a letter, a digit or another colon starts no directive, so `10:30[a]` and `a::b[c]` are text. So is a colon whose name has neither part after it, as in `:name`. An attribute block that is not valid attribute syntax is text.
-- **Precedence:** code spans bind tightest, then links, images and inline directives, then emphasis.
-- **Line ends:** a line end inside a paragraph is a soft break. Spaces around it are dropped.
+- **Precedence:** code spans and addresses between `<` and `>` bind tightest, then links, images and inline directives, then emphasis.
+- **Line ends:** a line end inside a paragraph is a soft break. Spaces around it are dropped. In a code span a line end is a space, and the spaces before it stay.
 
 ### 3.4 Directives with a meaning
 
@@ -294,18 +301,18 @@ A formula says how a number follows from other numbers of its table. The number 
 |:--|--:|--:|--:|
 | Paper, A4 | 12 | 4.50 | 54.00 |
 | Toner | 20 | 61.90 | 1238.00 |
-| Subtotal | | | 1292.00 | {name=subtotal is="sum(above)"}
-| VAT 22% | | | 284.24 | {name=vat is="round(subtotal * 0.22, 2)"}
-| Total | | | 1576.24 | {is="subtotal + vat"}
+| Subtotal | | | 1292.00 | {name=subtotal for=net is="sum(above)"}
+| VAT 22% | | | 284.24 | {name=vat for=net is="round(subtotal * 0.22, 2)"}
+| Total | | | 1576.24 | {for=net is="subtotal + vat"}
 :::
 ```
 
 A formula is the value of an `is` attribute, in one of two places:
 
 - **On a `column` line:** the formula of a number column. It is about the column's cell in every row below the delimiter row that has no formula of its own.
-- **In the attribute block that ends a row:** the formula of a row below the delimiter row. It is about every cell of the row that is in a number column and is not empty. Such a row may also have a `name`, which matches `[a-z][a-z0-9_]*`. No two rows of a table have the same name, and no row has the name of a column (`bad-table`).
+- **In the attribute block that ends a row:** the formula of a row below the delimiter row. The row's `for` attribute names the columns the formula is about: the names of one or more number columns, with one space between two, as in `for=net` or `for="net gross"`. The formula is about the row's cell in each of them, whether the cell holds a number or nothing. Such a row may also have a `name`, which matches `[a-z][a-z0-9_]*`. No two rows of a table have the same name, and no row has the name of a column (`bad-table`).
 
-A header row has no `name` and no `is` (`bad-table`). A row has a formula only in a `table` directive with `column` lines (`bad-formula`).
+A header row has no `name`, no `is` and no `for` (`bad-table`). A row has a formula only in a `table` directive with `column` lines, and it has `is` and `for` together. A `for` names each column once, and the row has a cell of its own in each: not one that is joined to another (`bad-formula`).
 
 A formula is written by this grammar. Spaces may stand between its parts, but not inside a number or a name.
 
@@ -339,9 +346,25 @@ The cell must then hold exactly the rounded value, written as this section write
 
 A formula reads the numbers as the cells hold them, not as other formulas would give them. In the example, the VAT is checked against the subtotal that the file states, and the subtotal against the two lines above it. Each cell is therefore checked by itself: no formula has to be worked out before another, and a document is valid exactly when every stated number agrees with its formula. Because every cell holds a number that is already rounded, a sum of cells never differs from its total by a rounding error.
 
-### 3.6 Not in 0.1
+### 3.6 Differences from CommonMark
 
-Raw HTML, setext headings, `~~~` fences, `_` emphasis, link titles, reference links, autolinks, footnotes, strikethrough, task lists and math. Text that uses their syntax is read as plain text.
+PMD 0.1 reads the following otherwise than CommonMark 0.31.2 does. They are differences of this version, for a later one to close or to keep as stated exceptions. The list was made by reading the examples of the CommonMark specification, and it may not be complete.
+
+What CommonMark reads and PMD 0.1 refuses:
+
+| Written | CommonMark | PMD 0.1 |
+|:--|:--|:--|
+| A line indented by four spaces or more that goes on with no paragraph, and text five spaces or more after the marker of a list item | A code block | `bad-indent` |
+| A code block with no closing line | A code block, which ends where its container ends | `unclosed-fence` |
+
+What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
+
+| Written | CommonMark |
+|:--|:--|
+| HTML, a comment included | HTML |
+| A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
+
+Footnotes, strikethrough, task lists and math are not in CommonMark and not in 0.1. Text that uses their syntax is read as plain text.
 
 ## 4. Validity
 
