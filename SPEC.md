@@ -147,7 +147,7 @@ A block starts at the first column of its container. Blank lines separate blocks
 | Code block | Three or more backticks and an optional info string, closed by a line of the same number of backticks. |
 | Quote | Lines beginning with `>`. The content is blocks. |
 | Bulleted list | Items beginning with `- `, `* ` or `+ `. An item that begins with another of the three starts another list. |
-| Ordered list | Items beginning with one to nine digits and `. `. The first number is the list's start. |
+| Ordered list | Items beginning with one to nine digits and `. ` or `) `. The first number is the list's start. An item with the other of the two marks starts another list. |
 | Table | Rows that start and end with a pipe. One row is a delimiter row such as `\|:--\|--:\|`, which sets the column count and alignment. The rows above it are header rows, and there is at least one. An attribute block may follow the last pipe of any other row. |
 | Rule | Three or more hyphens, asterisks or underscores, all the same, and nothing else on the line but spaces or tabs between them or after them: `---`, `***`, `_ _ _`. |
 | Directive | `::: name {attributes}`, closed by a line of three or more colons. The content is blocks. Directives nest. |
@@ -365,7 +365,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
 | An address in angle brackets, `<https://example.org/>` | A link |
 | A named or numbered character, `&copy;` or `&#169;` | The character |
-| An ordered list item with a parenthesis, `1) item` | A list item |
 | A tab after the mark of a list item | A list item |
 
 What both read, each in its own way:
