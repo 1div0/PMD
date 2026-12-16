@@ -155,7 +155,7 @@ A block starts at the first column of its container. Blank lines separate blocks
 
 Rules that differ from CommonMark:
 
-- **List items:** the content of an item starts one space after its marker, and the lines after the first are indented as far as that: by two spaces under a bullet, by three under `1. `, and by as many more as there are before the marker. A line that is indented less is not in the item, unless it goes on with a paragraph. More than one space after a marker is an error (`bad-indent`). A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
+- **List items:** the content of an item starts where its text starts on the line of the marker, one to four spaces after it, and the lines after the first are indented as far as that: by two spaces under `- a`, by three under `1. a`, by four under `-   a`, and by as many more as there are before the marker. If nothing follows the marker on its line, the content starts one space after it, on the next line: an item starts with one blank line at most, and a second ends it with nothing in it. A line that is indented less than the content is not in the item, unless it goes on with a paragraph. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
 - **Code blocks:** the text of a code block is its lines as they are written, with one exception, so that a code block can show a section marker: a line that begins with one or more backslashes and then `%PMD:` holds one backslash fewer. `\%PMD:end` is the line `%PMD:end`, and `\\%PMD:end` is the line `\%PMD:end`.
 - **Indentation:** one to three spaces before a block say nothing, as in CommonMark: `  # A` is a heading. So it is before the `>` of a quote, the marker of a list item, a row of a table, the line under a heading, and the lines that open and close a directive or a code block. A code block whose first line is indented holds its lines without that many spaces, or without those that a line has if it has fewer. A line of a paragraph after the first may be indented by any number of spaces, which are not of its text. A line indented by four spaces or more that goes on with no paragraph is an error (`bad-indent`): there are no indented code blocks. A tab that indents a line is an error too (`bad-indent`).
 - **Rules:** a line that can be a rule is one, and no list item: `- - -` and `* * *` are rules. Straight under a line of a paragraph, a line of hyphens makes a heading of the paragraph instead.
@@ -352,9 +352,8 @@ What CommonMark reads and PMD 0.1 refuses:
 
 | Written | CommonMark | PMD 0.1 |
 |:--|:--|:--|
-| A line indented by four spaces or more that goes on with no paragraph | A code block | `bad-indent` |
+| A line indented by four spaces or more that goes on with no paragraph, and text five spaces or more after the marker of a list item | A code block | `bad-indent` |
 | A tab that indents a line | As many spaces as reach the next column that is a multiple of four | `bad-indent` |
-| More than one space after the marker of a list item | Content of the item, from the column where its text starts | `bad-indent` |
 | A code block with no closing line | A code block, which ends where its container ends | `unclosed-fence` |
 
 What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
@@ -365,12 +364,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | A link or an image with a title, `[text](target "title")` | A link or an image |
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
 | A tab after the mark of a list item | A list item |
-
-What both read, each in its own way:
-
-| Written | CommonMark | PMD 0.1 |
-|:--|:--|:--|
-| A list item with an empty first line, then a blank line, then indented content | An empty item, and the content is outside the list | The content is in the item |
 
 Footnotes, strikethrough, task lists and math are not in CommonMark and not in 0.1. Text that uses their syntax is read as plain text.
 
