@@ -149,7 +149,7 @@ A block starts at the first column of its container. Blank lines separate blocks
 | Bulleted list | Items beginning with `- `, `* ` or `+ `. An item that begins with another of the three starts another list. |
 | Ordered list | Items beginning with one to nine digits and `. `. The first number is the list's start. |
 | Table | Rows that start and end with a pipe. One row is a delimiter row such as `\|:--\|--:\|`, which sets the column count and alignment. The rows above it are header rows, and there is at least one. An attribute block may follow the last pipe of any other row. |
-| Rule | A line that is exactly `---`. |
+| Rule | Three or more hyphens, asterisks or underscores, all the same, and nothing else on the line but spaces or tabs between them or after them: `---`, `***`, `_ _ _`. |
 | Directive | `::: name {attributes}`, closed by a line of three or more colons. The content is blocks. Directives nest. |
 | Leaf directive | `:: name {attributes}` on one line, with no content. |
 
@@ -158,6 +158,7 @@ Rules that differ from CommonMark:
 - **List items:** content after the first line is indented by exactly the width of the item's marker: two spaces under a bullet, three under `1. `. There is no lazy continuation. A line of only spaces is a blank line of the item, and in a code block of the item it keeps the spaces it has beyond that indentation.
 - **Code blocks:** the text of a code block is its lines as they are written, with one exception, so that a code block can show a section marker: a line that begins with one or more backslashes and then `%PMD:` holds one backslash fewer. `\%PMD:end` is the line `%PMD:end`, and `\\%PMD:end` is the line `\%PMD:end`.
 - **Indentation:** any other indented line is an error (`bad-indent`). There are no indented code blocks.
+- **Rules:** a line that can be a rule is one, and no list item: `- - -` and `* * *` are rules.
 - **Paragraphs:** a paragraph ends at a blank line or at the start of any other block. An ordered list interrupts a paragraph only if it starts at 1, and a list item with nothing after its marker does not interrupt one.
 - **Tables:** a table starts at a line that begins with a pipe, if every line after it begins with one down to a delimiter row. The first such row is the delimiter row, and a later row of dashes is a row like any other. Every row has the same number of cells as the delimiter row. Write a literal pipe in a cell as `\|`. In a code span of a cell too, `\|` is a pipe, though a backslash is an ordinary character anywhere else in a code span.
 
@@ -356,14 +357,13 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 | Written | CommonMark |
 |:--|:--|
 | HTML, a comment included | HTML |
-| A line of text over a line of `=` or of `-` | A heading. In PMD, under a line that is exactly `---`, a paragraph and a rule. |
+| A line of text over a line of `=` or of `-` | A heading. In PMD, a line of three or more hyphens is a rule, and the text over it a paragraph. |
 | A code block between lines of `~~~` | A code block |
 | `_text_` and `__text__` | Emphasis and strong |
 | A link or an image with a title, `[text](target "title")` | A link or an image |
 | A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
 | An address in angle brackets, `<https://example.org/>` | A link |
-| A rule written otherwise than `---`: with asterisks or underscores, with more than three characters, or with spaces between them | A rule. In PMD, `- - -` and `* * *` are lists inside one another, each with one empty item. |
 | A named or numbered character, `&copy;` or `&#169;` | The character |
 | An ordered list item with a parenthesis, `1) item` | A list item |
 | A tab after the mark of a heading or of a list item | A heading or a list item |
