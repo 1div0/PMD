@@ -196,7 +196,7 @@ The motto is :span[liberté, égalité, fraternité]{lang=fr}.
 - **Whitespace and punctuation:** for emphasis, whitespace is a tab, a line end, a form feed or a character of the Unicode general category Zs, and the start and the end of the text count as whitespace. Punctuation is a character of the general categories P and S. The categories are those of Unicode 16.0.0.
 - **Characters by name and by number:** `&name;` is the character, or the two, that the HTML Standard gives that name. The names are its 2,125 that end with a semicolon, and the case of their letters counts. `&#` with one to seven digits and a semicolon, and `&#x` with one to six hexadecimal digits and a semicolon, are the character of that number, and U+FFFD where the number is zero or is no character. What they give is text: it opens and closes nothing, and a space written so stays at the end of a line. They are read in text, in targets and in the info string of a code block, and not in code. Any other ampersand is text.
 - **Links:** a link holds no link. Of two that are written one in the other, the inner one is the link, and the brackets of the outer one are text. An image holds a link, and a link holds an image.
-- **Targets:** a target contains no whitespace and has no title. Parentheses in it are balanced, nested at most eight deep, or escaped.
+- **Targets:** a target is written as it is, or between `<` and `>`. Written as it is, it holds no space and no control character, and the parentheses in it are balanced, nested at most eight deep, or escaped. Between `<` and `>` it holds spaces too, and no line end, and a `<` or a `>` in it is escaped: `[text](<a file.pdf>)`. A target can be empty, as in `[text]()`. Spaces, tabs and one line end may stand before the target and after it. A target has no title.
 - **Inline directives:** the name follows the colon directly, and the bracket or the attribute block follows the name directly. After `[content]`, an attribute block may follow the closing bracket directly. The content is inlines, and the brackets pair as a link's do. A colon that comes straight after a letter, a digit or another colon starts no directive, so `10:30[a]` and `a::b[c]` are text. So is a colon whose name has neither part after it, as in `:name`. An attribute block that is not valid attribute syntax is text.
 - **Precedence:** code spans and addresses between `<` and `>` bind tightest, then links, images and inline directives, then emphasis.
 - **Line ends:** a line end inside a paragraph is a soft break. Spaces around it are dropped. In a code span a line end is a space, and the spaces before it stay.
@@ -362,7 +362,6 @@ What CommonMark gives a meaning and PMD 0.1 reads as the text it is:
 |:--|:--|
 | HTML, a comment included | HTML |
 | A link or an image with a title, `[text](target "title")` | A link or an image |
-| A link with no target, `[text]()`, or with a target in angle brackets that has a space in it | A link. In PMD, angle brackets around a target with no space are part of the target. |
 | A link or an image by reference, `[text][name]`, and its definition, `[name]: target` | A link or an image, and nothing for the definition |
 | A tab after the mark of a list item | A list item |
 
